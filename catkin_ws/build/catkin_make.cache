@@ -1,0 +1,2 @@
+lidar_description:main_simulator:nexus_4wd_mecanum_simulator/nexus_4wd_mecanum_description:nexus_4wd_mecanum_simulator/nexus_4wd_mecanum_gazebo:realsense2_description:realsense_gazebo_plugin:traj_viz:world_and_object_references
+-DCATKIN_DEVEL_PREFIX=/home/hanif/Hanif-Workspace/Homework_2/devel -DCMAKE_INSTALL_PREFIX=/home/hanif/Hanif-Workspace/Homework_2/install -G Unix Makefiles

@@ -1,0 +1,11 @@
+<launch>
+  <node pkg="traj_viz" type="traj_viz.py" name="traj_viz" output="screen">
+    <param name="frame" value="odom"/>
+    <param name="odom_topic" value="/odom"/>
+    <param name="path_topic" value="/nav_msgs/Path"/>
+    <param name="marker_topic" value="/visualization_msgs/Marker"/>
+    <param name="min_dist" value="0.02"/>
+    <param name="min_dt" value="0.05"/>
+    <param name="max_points" value="8000"/>
+  </node>
+</launch>

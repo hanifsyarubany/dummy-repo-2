@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="headless" default="false"/>
+
+  <!-- World/model search paths -->
+  <env name="GAZEBO_MODEL_PATH" value="$(find world_and_object_references)/gazebo_models_worlds_collection/models"/>
+  <env name="GAZEBO_RESOURCE_PATH" value="$(find world_and_object_references)/gazebo_models_worlds_collection/worlds"/>
+
+  <!-- Start Gazebo with a specific world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="debug" value="0"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="headless" value="$(arg headless)"/>
+    <arg name="world_name" value="$(find main_simulator)/worlds/main_world.world"/>  
+    <arg name="paused" value="false"/>
+  </include>
+
+  <!-- DYNAMIC OBSTACLE - Nexus ROBOT 1 -->
+  <param name="robot_description_nexus1" command="$(find xacro)/xacro --inorder $(find nexus_4wd_mecanum_description)/urdf/nexus_4wd_mecanum.xacro" />
+  <!-- <node name="joint_state_publisher_gui_nexus_1" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" /> -->
+  <!-- <node name="robot_state_publisher_nexus_1" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+  <node name="urdf_spawner_nexus1" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model nexus_4wd_mecanum_nexus1 -param robot_description_nexus1 -x 0 -y 2 -z 0.5 -robot_namespace /nexus_robot1"/>
+  <node pkg="rostopic" type="rostopic" name="nexus_robot1_cmd_pub" output="screen"
+        args="pub -r 10 /nexus_robot1/cmd_vel geometry_msgs/Twist '{linear: {x: 0.3, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.3}}'"/>
+
+  <!-- DYNAMIC OBSTACLE - Nexus ROBOT 2 -->
+  <param name="robot_description_nexus2" command="$(find xacro)/xacro --inorder $(find nexus_4wd_mecanum_description)/urdf/nexus_4wd_mecanum.xacro" />
+  <!-- <node name="joint_state_publisher_gui_nexus_2" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" /> -->
+  <!-- <node name="robot_state_publisher_nexus_2" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+  <node name="urdf_spawner_nexus2" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model nexus_4wd_mecanum_nexus2 -param robot_description_nexus2 -x 4 -y 2 -z 0.5 -robot_namespace /nexus_robot2"/>
+  <node pkg="rostopic" type="rostopic" name="nexus_robot2_cmd_pub" output="screen"
+        args="pub -r 10 /nexus_robot2/cmd_vel geometry_msgs/Twist '{linear: {x: 0.3, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.3}}'"/>
+
+  <!-- DYNAMIC OBSTACLE - Nexus ROBOT 3 -->
+  <param name="robot_description_nexus3" command="$(find xacro)/xacro --inorder $(find nexus_4wd_mecanum_description)/urdf/nexus_4wd_mecanum.xacro" />
+  <!-- <node name="joint_state_publisher_gui_nexus_3" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" /> -->
+  <!-- <node name="robot_state_publisher_nexus_3" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+  <node name="urdf_spawner_nexus3" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model nexus_4wd_mecanum_nexus3 -param robot_description_nexus3 -x -2 -y -5.5 -z 0.5 -robot_namespace /nexus_robot3"/>
+ <node pkg="main_simulator" type="l_motion.py" name="nexus_robot3_motion" output="screen">
+  <param name="topic" value="/nexus_robot3/cmd_vel"/>
+  <param name="v" value="0.6"/>          <!-- m/s -->
+  <param name="w" value="0.5"/>          <!-- rad/s -->
+  <param name="dist1" value="3.0"/>      <!-- first leg (m) -->
+  <param name="angle_deg" value="90"/>   <!-- corner angle -->
+  <param name="turn_left" value="true"/> <!-- set true for left 'L', false for right 'L' -->
+  <param name="dist2" value="3.5"/>      <!-- second leg (m) -->
+  <param name="settle" value="0.3"/>     <!-- pause between phases (s) -->
+</node>
+
+  <!-- DYNAMIC OBSTACLE - Nexus ROBOT 4 -->
+  <param name="robot_description_nexus4" command="$(find xacro)/xacro --inorder $(find nexus_4wd_mecanum_description)/urdf/nexus_4wd_mecanum.xacro" />
+  <!-- <node name="joint_state_publisher_gui_nexus_3" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" /> -->
+  <!-- <node name="robot_state_publisher_nexus_3" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+  <node name="urdf_spawner_nexus4" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model nexus_4wd_mecanum_nexus4 -param robot_description_nexus4 -x -5 -y -0.6 -z 1.0 -robot_namespace /nexus_robot4"/>
+ <node pkg="main_simulator" type="l_motion.py" name="nexus_robot4_motion" output="screen">
+  <param name="topic" value="/nexus_robot4/cmd_vel"/>
+  <param name="v" value="0.2"/>          <!-- m/s -->
+  <param name="w" value="0.5"/>          <!-- rad/s -->
+  <param name="dist1" value="5.0"/>      <!-- first leg (m) -->
+  <param name="angle_deg" value="90"/>   <!-- corner angle -->
+  <param name="turn_left" value="false"/> <!-- set true for left 'L', false for right 'L' -->
+  <param name="dist2" value="3.5"/>      <!-- second leg (m) -->
+  <param name="settle" value="0.3"/>     <!-- pause between phases (s) -->
+</node>
+
+  <!-- DYNAMIC OBSTACLE - Animated BOX  -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_box" output="screen"
+      args="-sdf -model animated_box
+            -file $(find world_and_object_references)/models/animated_box/model.sdf
+            -x -5 -y 7 -z -2 -robot_namespace /animated_box"/>
+  <node pkg="main_simulator" type="l_motion.py" name="animated_box_motion" output="screen">
+  <param name="topic" value="/animated_box/cmd_vel"/>
+  <param name="v" value="0.99"/>          <!-- m/s -->
+  <param name="w" value="0.5"/>          <!-- rad/s -->
+  <param name="dist1" value="5.0"/>      <!-- first leg (m) -->
+  <param name="angle_deg" value="90"/>   <!-- corner angle -->
+  <param name="turn_left" value="false"/> <!-- set true for left 'L', false for right 'L' -->
+  <param name="dist2" value="0"/>      <!-- second leg (m) -->
+  <param name="settle" value="0.3"/>     <!-- pause between phases (s) -->
+</node>
+
+  <!-- Spawn the MAIN ROBOT -->
+  <include file="$(find nexus_4wd_mecanum_description)/launch/nexus_4wd_mecanum_description_depth-camera_3d-lidar.launch" />
+  <node name="urdf_spawner_main" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model nexus_4wd_mecanum_main -param robot_description -x -1 -y 7 -z 0.5" />
+
+  <!-- Spawn the TRAJECTORY -->
+  <node pkg="traj_viz" type="traj_viz.py" name="traj_viz" output="screen">
+    <param name="frame" value="odom"/>
+    <param name="odom_topic" value="/odom"/>
+    <param name="path_topic" value="/nav_msgs/Path"/>
+    <param name="marker_topic" value="/visualization_msgs/Marker"/>
+    <param name="min_dist" value="0.02"/>
+    <param name="min_dt" value="0.05"/>
+    <param name="max_points" value="8000"/>
+  </node>
+
+</launch>

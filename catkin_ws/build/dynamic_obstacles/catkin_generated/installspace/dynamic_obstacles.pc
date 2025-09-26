@@ -1,0 +1,8 @@
+prefix=/home/hanif/Hanif-Workspace/Homework_2/install
+
+Name: dynamic_obstacles
+Description: Description of dynamic_obstacles
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

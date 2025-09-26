@@ -1,0 +1,8 @@
+prefix=/home/hanif/Hanif-Workspace/Homework_2/devel
+
+Name: urdf_tutorial
+Description: Description of urdf_tutorial
+Version: 0.5.1
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
